@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, simple to-do list that keeps your day moving."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>Daymark — Make today count</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Daymark home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M14 2.75 17.1 10.9l8.15 3.1-8.15 3.1L14 25.25l-3.1-8.15-8.15-3.1 8.15-3.1L14 2.75Z" fill="currentColor" />
+              <circle cx="21.7" cy="6.1" r="2" fill="#f2a66f" />
+            </svg>
+          </span>
+          <span>daymark<span class="brand-period">.</span></span>
+        </a>
+        <div class="header-actions">
+          <p class="header-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            Your little corner of calm
+          </p>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.1 15.1A8.2 8.2 0 0 1 8.9 3.9 8.6 8.6 0 1 0 20.1 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+              <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow">A FRESH START, EVERY DAY</p>
+            <h1 id="page-title">Make today <span>count.</span></h1>
+            <p class="intro-text">A clear mind starts with one small next step.</p>
+          </div>
+          <div class="date-card" aria-label="Today's date">
+            <span class="date-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.25" y="5.25" width="17.5" height="15.5" rx="3" stroke="currentColor" stroke-width="1.6" />
+                <path d="M7.5 3.5v3.4M16.5 3.5v3.4M3.7 9.2h16.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <path d="m9.2 14.1 1.8 1.8 3.9-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>
+              <span class="date-label" id="selected-date-label">TODAY</span>
+              <time id="today-date"></time>
+            </span>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="To-do list dashboard">
+          <section class="task-panel" aria-labelledby="tasks-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow panel-eyebrow">YOUR FOCUS SPACE</p>
+                <h2 id="tasks-heading">Today's tasks</h2>
+              </div>
+              <span class="list-count" id="list-count">0 tasks</span>
+            </div>
+
+            <form class="add-form" id="task-form">
+              <label class="visually-hidden" for="task-input">Add a task</label>
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input
+                id="task-input"
+                name="task"
+                type="text"
+                placeholder="What would you like to get done?"
+                maxlength="120"
+                autocomplete="off"
+                required
+                aria-describedby="input-hint form-message"
+              />
+              <button class="add-button" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>Add task</span>
+              </button>
+            </form>
+            <div class="form-meta">
+              <p id="input-hint">New tasks go on the selected day.</p>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="list-toolbar">
+              <div class="filters" role="group" aria-label="Filter tasks">
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
+                  All <span class="filter-count" data-count="all">0</span>
+                </button>
+                <button class="filter-button" type="button" data-filter="active" aria-pressed="false">
+                  To do <span class="filter-count" data-count="active">0</span>
+                </button>
+                <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">
+                  Done <span class="filter-count" data-count="completed">0</span>
+                </button>
+              </div>
+              <span class="list-hint">One step at a time</span>
+            </div>
+
+            <ul class="task-list" id="task-list" aria-label="Tasks" aria-live="polite" aria-relevant="additions removals text"></ul>
+
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-art" aria-hidden="true">
+                <span class="empty-sun"></span>
+                <span class="empty-line empty-line-one"></span>
+                <span class="empty-line empty-line-two"></span>
+                <span class="empty-spark empty-spark-one">✦</span>
+                <span class="empty-spark empty-spark-two">✧</span>
+              </div>
+              <h3 id="empty-title">A little breathing room.</h3>
+              <p id="empty-description">Add your first task above and make a start.</p>
+              <button class="text-button" id="show-all" type="button" hidden>Show all tasks</button>
+            </div>
+
+            <div class="panel-footer">
+              <span class="footer-check" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="m5.3 10.2 3 3 6.4-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span id="storage-status">Your list is saved on this device</span>
+              <span class="footer-separator" aria-hidden="true">·</span>
+              <span>Just for you</span>
+            </div>
+          </section>
+
+          <aside class="side-column" aria-label="Your progress and a reminder">
+            <section class="calendar-card" aria-labelledby="calendar-heading">
+              <div class="calendar-heading-row">
+                <div>
+                  <p class="side-card-kicker">PLAN AHEAD</p>
+                  <h2 id="calendar-heading">Your calendar</h2>
+                </div>
+                <div class="calendar-controls" aria-label="Change month">
+                  <button class="month-button" type="button" data-month-shift="-1" aria-label="Previous month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5 5.5 5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <button class="month-button" type="button" data-month-shift="1" aria-label="Next month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4.5 5 5.5-5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="calendar-month" id="calendar-month" aria-live="polite"></p>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+              <div class="calendar-days" id="calendar-days" aria-label="Choose a day"></div>
+              <p class="calendar-hint">Choose any day to see or add its tasks.</p>
+            </section>
+
+            <section class="momentum-card" aria-labelledby="momentum-heading">
+              <div class="side-card-heading">
+                <span class="side-icon lavender" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 18.5h16M6.5 15l3.2-3.4 2.6 2.1 5.2-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M14.5 7.5h3v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="side-card-kicker">YOUR MOMENTUM</span>
+              </div>
+              <h2 id="momentum-heading">Progress, not perfection.</h2>
+              <div class="progress-wrap">
+                <div class="progress-ring" id="progress-ring" role="img" aria-label="0% of tasks completed">
+                  <div class="progress-ring-inner"><span id="progress-percent">0%</span></div>
+                </div>
+                <div class="progress-copy">
+                  <strong id="progress-summary">You're just getting started</strong>
+                  <span id="progress-detail">Every checked task is a win.</span>
+                </div>
+              </div>
+              <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progress-fill"></span>
+              </div>
+              <div class="progress-legend">
+                <span><i class="legend-dot done-dot"></i><b id="completed-count">0</b> done</span>
+                <span><i class="legend-dot todo-dot"></i><b id="active-count">0</b> to do</span>
+              </div>
+            </section>
+
+            <section class="reminder-card" aria-labelledby="reminder-heading">
+              <span class="reminder-decoration" aria-hidden="true">✳</span>
+              <p class="side-card-kicker">A SMALL REMINDER</p>
+              <h2 id="reminder-heading">You don't have to do it all at once.</h2>
+              <p>Pick one thing. Give it your attention. That's enough for now.</p>
+              <span class="reminder-signoff">Take a breath <span aria-hidden="true">↗</span></span>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>DAYMARK <span class="brand-period">✳</span></span>
+        <span>Make space for what matters.</span>
+      </footer>
+    </div>
+  </body>
+</html>
